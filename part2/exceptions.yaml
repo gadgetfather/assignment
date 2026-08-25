@@ -1,0 +1,19 @@
+# Accepted-risk exceptions. Every entry MUST have an expiry; an expired entry stops applying
+# and the finding shows as FAIL with a "needs re-approval" note.
+#
+# resource is an fnmatch glob against the finding's ARN. account is optional (default: any).
+
+- check: sg_open_ingress
+  resource: "arn:aws:ec2:us-east-1:*:security-group/sg-8bb6873100176c2fd"
+  account: "*"
+  reason: "Public ALB security group; only 443 is exposed (see seed: group 'public-web')"
+  approved_by: "security-lead@example.com"
+  ticket: "SEC-142"
+  expires: 2026-12-31
+
+- check: iam_user_no_mfa
+  resource: "arn:aws:iam::*:user/ci-bot"
+  reason: "Service account with access keys only, no console login; keys rotated by CI"
+  approved_by: "platform-lead@example.com"
+  ticket: "SEC-150"
+  expires: 2026-03-01        # already expired -> will show as FAIL with a note

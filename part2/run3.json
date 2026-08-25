@@ -1,0 +1,170 @@
+{
+  "run_id": "8cda1db0-49ac-4870-a22f-0a499a12a8a7",
+  "started_at": "2026-08-25T16:20:07+00:00",
+  "finished_at": "2026-08-25T16:20:07+00:00",
+  "accounts": [
+    {
+      "account_id": "123456789012",
+      "account_name": "default",
+      "regions": [
+        "us-east-1",
+        "eu-west-1"
+      ],
+      "checks": [
+        {
+          "check_id": "s3_public_read",
+          "title": "S3 buckets publicly readable",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:s3:::public-acl-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-acl-bucket",
+                "public_via": [
+                  "acl:READ:AllUsers"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:s3:::public-policy-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-policy-bucket",
+                "public_via": [
+                  "policy:PublicRead"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:s3:::public-https-only-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-https-only-bucket",
+                "public_via": [
+                  "policy:PublicReadHttpsOnly"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 6
+        },
+        {
+          "check_id": "iam_user_no_mfa",
+          "title": "IAM users without MFA",
+          "account_id": "123456789012",
+          "status": "PASS",
+          "findings": [],
+          "errors": [],
+          "resources_scanned": 1
+        },
+        {
+          "check_id": "ebs_unencrypted",
+          "title": "EBS volumes not encrypted",
+          "account_id": "123456789012",
+          "status": "PASS",
+          "findings": [],
+          "errors": [],
+          "resources_scanned": 2
+        },
+        {
+          "check_id": "sg_open_ingress",
+          "title": "Security groups open to 0.0.0.0/0 inbound",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-8bb6873100176c2fd",
+              "region": "us-east-1",
+              "detail": {
+                "group_id": "sg-8bb6873100176c2fd",
+                "group_name": "public-web",
+                "vpc_id": "vpc-83e3e94d9629c6373",
+                "open_rules": [
+                  {
+                    "protocol": "tcp",
+                    "ports": "443-443",
+                    "cidrs": [
+                      "0.0.0.0/0"
+                    ]
+                  }
+                ]
+              },
+              "status": "EXCEPTED",
+              "exception": {
+                "reason": "Public ALB security group; only 443 is exposed (see seed: group 'public-web')",
+                "approved_by": "security-lead@example.com",
+                "expires": "2026-12-31",
+                "ticket": "SEC-142"
+              },
+              "note": null
+            },
+            {
+              "resource": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-a12839e1b807fb0a4",
+              "region": "eu-west-1",
+              "detail": {
+                "group_id": "sg-a12839e1b807fb0a4",
+                "group_name": "public-web",
+                "vpc_id": "vpc-f2bb7b23f8270baa0",
+                "open_rules": [
+                  {
+                    "protocol": "tcp",
+                    "ports": "443-443",
+                    "cidrs": [
+                      "0.0.0.0/0"
+                    ]
+                  }
+                ]
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 8
+        }
+      ],
+      "error": null
+    }
+  ],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 2,
+    "EXCEPTED": 0,
+    "ERROR": 0,
+    "ACCOUNT_ERROR": 0
+  }
+}

@@ -1,0 +1,10 @@
+# Copy to accounts.yaml. Without this file, the ambient credentials are scanned as a single account.
+regions: [us-east-1, eu-west-1]
+
+accounts:
+  - name: prod
+    profile: prod-readonly            # named profile from ~/.aws/config
+  - name: staging
+    role_arn: arn:aws:iam::222222222222:role/SecurityAudit   # assumed from the default credentials
+    regions: [us-east-1]
+  - name: sandbox                     # no profile/role: ambient credentials

@@ -1,0 +1,270 @@
+{
+  "run_id": "c6f93e20-f4f5-4498-be91-a12e3fabfdec",
+  "started_at": "2026-08-25T15:12:48+00:00",
+  "finished_at": "2026-08-25T15:12:49+00:00",
+  "accounts": [
+    {
+      "account_id": "123456789012",
+      "account_name": "mock-prod",
+      "regions": [
+        "af-south-1",
+        "ap-east-1",
+        "ap-east-2",
+        "ap-northeast-1",
+        "ap-northeast-2",
+        "ap-northeast-3",
+        "ap-south-1",
+        "ap-south-2",
+        "ap-southeast-1",
+        "ap-southeast-2",
+        "ap-southeast-3",
+        "ap-southeast-4",
+        "ap-southeast-5",
+        "ap-southeast-6",
+        "ap-southeast-7",
+        "ca-central-1",
+        "ca-west-1",
+        "cn-north-1",
+        "cn-northwest-1",
+        "eu-central-1",
+        "eu-central-2",
+        "eu-north-1",
+        "eu-south-1",
+        "eu-south-2",
+        "eu-west-1",
+        "eu-west-2",
+        "eu-west-3",
+        "il-central-1",
+        "me-central-1",
+        "me-south-1",
+        "mx-central-1",
+        "sa-east-1",
+        "us-east-1",
+        "us-east-2",
+        "us-gov-east-1",
+        "us-gov-west-1",
+        "us-west-1",
+        "us-west-2"
+      ],
+      "checks": [
+        {
+          "check_id": "s3_public_read",
+          "title": "S3 buckets publicly readable",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:s3:::public-acl-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-acl-bucket",
+                "public_via": [
+                  "acl:READ:AllUsers"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:s3:::public-policy-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-policy-bucket",
+                "public_via": [
+                  "policy:PublicRead"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:s3:::public-https-only-bucket",
+              "region": "global",
+              "detail": {
+                "bucket": "public-https-only-bucket",
+                "public_via": [
+                  "policy:PublicReadHttpsOnly"
+                ],
+                "policy_evaluation": "local",
+                "effective_block_public_access": {
+                  "BlockPublicAcls": false,
+                  "IgnorePublicAcls": false,
+                  "BlockPublicPolicy": false,
+                  "RestrictPublicBuckets": false
+                }
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 6
+        },
+        {
+          "check_id": "iam_user_no_mfa",
+          "title": "IAM users without MFA",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:iam::123456789012:user/bob",
+              "region": "global",
+              "detail": {
+                "user": "bob",
+                "console_access": true,
+                "note": null
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:iam::123456789012:user/ci-bot",
+              "region": "global",
+              "detail": {
+                "user": "ci-bot",
+                "console_access": false,
+                "note": "no console password; API keys only"
+              },
+              "status": "FAIL",
+              "exception": {
+                "reason": "Service account with access keys only, no console login; keys rotated by CI",
+                "approved_by": "platform-lead@example.com",
+                "expires": "2026-03-01",
+                "ticket": "SEC-150"
+              },
+              "note": "exception expired 2026-03-01; needs re-approval"
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 3
+        },
+        {
+          "check_id": "ebs_unencrypted",
+          "title": "EBS volumes not encrypted",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:ec2:eu-west-1:123456789012:volume/vol-1e8b02c24132262b4",
+              "region": "eu-west-1",
+              "detail": {
+                "volume_id": "vol-1e8b02c24132262b4",
+                "size_gib": 100,
+                "state": "available",
+                "attached_to": []
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:ec2:us-east-1:123456789012:volume/vol-b2e0b88df26f62c70",
+              "region": "us-east-1",
+              "detail": {
+                "volume_id": "vol-b2e0b88df26f62c70",
+                "size_gib": 100,
+                "state": "available",
+                "attached_to": []
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 4
+        },
+        {
+          "check_id": "sg_open_ingress",
+          "title": "Security groups open to 0.0.0.0/0 inbound",
+          "account_id": "123456789012",
+          "status": "FAIL",
+          "findings": [
+            {
+              "resource": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-2613d7e5bcd10df08",
+              "region": "eu-west-1",
+              "detail": {
+                "group_id": "sg-2613d7e5bcd10df08",
+                "group_name": "public-web",
+                "vpc_id": "vpc-50fe46a268e4fe875",
+                "open_rules": [
+                  {
+                    "protocol": "tcp",
+                    "ports": "443-443",
+                    "cidrs": [
+                      "0.0.0.0/0"
+                    ]
+                  }
+                ]
+              },
+              "status": "FAIL",
+              "exception": null,
+              "note": null
+            },
+            {
+              "resource": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-e3a63a0ecc67c7bea",
+              "region": "us-east-1",
+              "detail": {
+                "group_id": "sg-e3a63a0ecc67c7bea",
+                "group_name": "public-web",
+                "vpc_id": "vpc-2fe3467b626ac9893",
+                "open_rules": [
+                  {
+                    "protocol": "tcp",
+                    "ports": "443-443",
+                    "cidrs": [
+                      "0.0.0.0/0"
+                    ]
+                  }
+                ]
+              },
+              "status": "EXCEPTED",
+              "exception": {
+                "reason": "Public ALB security group; only 443 is exposed (see seed: group 'public-web')",
+                "approved_by": "security-lead@example.com",
+                "expires": "2026-12-31",
+                "ticket": "SEC-142"
+              },
+              "note": null
+            }
+          ],
+          "errors": [],
+          "resources_scanned": 44
+        }
+      ],
+      "error": null
+    },
+    {
+      "account_id": "unknown",
+      "account_name": "legacy",
+      "regions": [],
+      "checks": [],
+      "error": "ProfileNotFound: The config profile (legacy-readonly) could not be found"
+    }
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 4,
+    "EXCEPTED": 0,
+    "ERROR": 0,
+    "ACCOUNT_ERROR": 1
+  }
+}

@@ -1,0 +1,4 @@
+accounts:
+  - name: mock-prod            # ambient creds -> the moto server; regions auto-discovered
+  - name: legacy               # profile that does not exist on this machine -> account-level ERROR, run continues
+    profile: legacy-readonly
